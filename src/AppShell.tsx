@@ -144,7 +144,9 @@ const tabs: { key: AppTab; label: string; icon: typeof PenLine }[] = [
 
 // 导航分组：新内容创作系统 / 现有 HelloTalk 工作流（功能不变，只归组）
 const CREATE_TAB_KEYS: AppTab[] = ['home', 'create'];
-const HT_TAB_KEYS: AppTab[] = ['article', 'topic', 'document', 'app', 'chat', 'research', 'history'];
+const HT_TAB_KEYS: AppTab[] = ['article', 'topic', 'document', 'app', 'chat', 'research'];
+// 历史独立在外层：两组内容都会写进历史，需要随时能查
+const RECORD_TAB_KEYS: AppTab[] = ['history'];
 
 function tabsOf(keys: AppTab[]) {
   return keys.map((key) => tabs.find((tab) => tab.key === key)!).filter(Boolean);
@@ -215,6 +217,7 @@ function SideNav({
   const groups: { label: string; items: typeof tabs }[] = [
     { label: '内容创作', items: tabsOf(CREATE_TAB_KEYS) },
     { label: 'HelloTalk', items: tabsOf(HT_TAB_KEYS) },
+    { label: '记录', items: tabsOf(RECORD_TAB_KEYS) },
   ];
   return (
     <aside className="mac-side-nav">
@@ -325,6 +328,20 @@ function TopBar({
             </div>
           )}
         </div>
+        {tabsOf(RECORD_TAB_KEYS).map((tab) => {
+          const selected = active === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => onTabChange(tab.key)}
+              className={`mac-tab ${selected ? 'is-active' : ''}`}
+            >
+              <span>{selected ? '●' : '○'}</span>
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
       <div className="flex items-center gap-3">
         {cloudState && cloudState !== 'idle' && (
