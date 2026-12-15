@@ -173,6 +173,7 @@ function loadViralLibrary() {
 function flagForCountry(country: Country) {
   const map: Record<Country, string> = {
     美国: '🇺🇸',
+    加拿大: '🇨🇦',
     英国: '🇬🇧',
     日本: '🇯🇵',
     韩国: '🇰🇷',
